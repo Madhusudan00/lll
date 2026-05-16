@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+        
+        :root {
+            --primary: #ec4899;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            min-height: 100vh;
+        }
+
+        .heart {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="fixed inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero-bg flex items-center justify-center relative text-white">
+        <div class="max-w-4xl mx-auto text-center px-6 py-20">
+            <div class="flex justify-center mb-8">
+                <div class="flex gap-6 text-6xl">
+                    <i class="fa-solid fa-heart text-pink-400 heart"></i>
+                    <i class="fa-solid fa-heart text-rose-300 heart" style="animation-delay: 0.8s;"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-wide">Happy Anniversary</h1>
+            
+            <div class="script-font text-6xl md:text-8xl text-pink-300 mb-8">
+                Madhusudan &amp; [Partner's Name]
+            </div>
+            
+            <p class="text-2xl md:text-3xl mb-12 max-w-md mx-auto">
+                Celebrating <span class="font-bold text-pink-300">our love story</span><br>
+                that grows more beautiful every year
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <button onclick="triggerConfetti()" 
+                        class="bg-white text-pink-600 hover:bg-pink-100 transition-all px-10 py-5 rounded-3xl text-xl font-semibold flex items-center gap-3 shadow-xl">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Spread More Love
+                </button>
+                
+                <button onclick="toggleMusic()" id="musicBtn"
+                        class="bg-white/90 text-gray-800 hover:bg-white transition-all px-8 py-5 rounded-3xl text-xl font-semibold flex items-center gap-3 shadow-xl">
+                    <i class="fa-solid fa-music"></i>
+                    <span id="musicStatus">Play Music</span>
+                </button>
+            </div>
+
+            <div class="mt-16 text-sm opacity-75">
+                <p>✨ Together since forever ✨</p>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-4xl"></i>
+        </div>
+    </section>
+
+    <!-- Memories / Video Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 text-pink-600">Our Beautiful Journey</h2>
+            <p class="text-center text-gray-600 mb-12">A video filled with our precious memories</p>
+            
+            <div class="aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl mx-auto max-w-4xl">
+                <!-- Replace this video src with your own video URL -->
+                <video id="memoryVideo" class="w-full h-full" controls poster="https://picsum.photos/id/1015/1200/600">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <div class="text-center mt-8">
+                <p class="text-lg text-gray-500 italic">"Every moment with you is a treasure"</p>
+                <button onclick="document.getElementById('memoryVideo').play()" 
+                        class="mt-6 px-8 py-3 bg-pink-500 text-white rounded-2xl hover:bg-pink-600 transition-colors">
+                    <i class="fa-solid fa-play mr-2"></i> Play Our Video
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="py-20 bg-gradient-to-br from-pink-100 to-rose-100">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <div class="bg-white/70 backdrop-blur-md rounded-3xl p-10 shadow-xl">
+                <i class="fa-solid fa-quote-left text-6xl text-pink-300 mb-6"></i>
+                <p class="text-2xl leading-relaxed text-gray-700 script-font">
+                    My dearest love,<br><br>
+                    Thank you for every laugh, every hug, and every beautiful moment we've shared. 
+                    Here's to many more years of growing old and crazy together. 
+                    I love you more today than yesterday.
+                </p>
+                <div class="mt-10 flex items-center justify-center gap-4">
+                    <div class="h-px w-16 bg-pink-300"></div>
+                    <span class="text-pink-500 font-bold">Forever Yours</span>
+                    <div class="h-px w-16 bg-pink-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 text-center">
+        <div class="max-w-md mx-auto px-6">
+            <p class="text-pink-400 text-2xl mb-3">Made with endless love</p>
+            <p class="text-sm opacity-60">© 2026 • Your Anniversary Celebration</p>
+            
+            <div class="flex justify-center gap-8 mt-8 text-2xl">
+                <i onclick="triggerConfetti()" class="fa-solid fa-heart cursor-pointer hover:text-pink-400 transition-colors"></i>
+                <i onclick="shareWish()" class="fa-solid fa-share-nodes cursor-pointer hover:text-pink-400 transition-colors"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <!-- Replace with your romantic song URL (royalty-free recommended) -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Tailwind script already loaded via CDN
+
+        // Confetti
+        let canvas = document.getElementById('confetti');
+        let ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 12 + 8;
+                this.speed = Math.random() * 4 + 2;
+                this.angle = Math.random() * 360;
+                this.color = ['#ec4899', '#f43f5e', '#fb7185', '#fda4af', '#ffffff'][Math.floor(Math.random()*5)];
+                this.rotationSpeed = Math.random() * 0.1 + 0.05;
+            }
+            
+            update() {
+                this.y += this.speed;
+                this.angle += this.rotationSpeed;
+                if (this.y > canvas.height) this.y = -20;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillText('♥', 0, 0);
+                ctx.restore();
+            }
+        }
+        
+        function createConfetti(count) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            
+            requestAnimationFrame(animateConfetti);
+        }
+        
+        function triggerConfetti() {
+            createConfetti(80);
+            // Extra burst
+            setTimeout(() => createConfetti(60), 200);
+            setTimeout(() => createConfetti(40), 500);
+        }
+        
+        // Music Control
+        let music = document.getElementById('bgMusic');
+        let isPlaying = false;
+        
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                document.getElementById('musicStatus').textContent = 'Play Music';
+            } else {
+                music.play().catch(e => {
+                    console.log("Autoplay prevented. User interaction needed.");
+                });
+                document.getElementById('musicStatus').textContent = 'Pause Music';
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        // Share functionality
+        function shareWish() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Happy Anniversary!',
+                    text: 'Wishing you a beautiful anniversary filled with love 💕',
+                    url: window.location.href
+                });
+            } else {
+                alert("Copy this link to share: " + window.location.href);
+            }
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Start confetti animation
+            animateConfetti();
+            
+            // Initial gentle confetti
+            setTimeout(() => {
+                createConfetti(50);
+            }, 800);
+            
+            // Auto play music after user interaction (most browsers require it)
+            document.body.addEventListener('click', () => {
+                if (!isPlaying) {
+                    // music.play(); // Uncomment if you want auto-play on first click
+                }
+            }, { once: true });
+            
+            // Make video mobile friendly
+            const video = document.getElementById('memoryVideo');
+            video.addEventListener('play', () => {
+                console.log('Memory video playing...');
+            });
+        };
+        
+        // Keyboard shortcut for fun
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'c' || e.key === 'C') {
+                triggerConfetti();
+            }
+        });
+    </script>
+</body>
+</html>
